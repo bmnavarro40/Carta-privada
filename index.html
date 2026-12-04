@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050807" />
+  <title>Una carta para ti</title>
+
+  <!-- Ícono personalizado (Favicon) integrado: sello de cera vino y dorado -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g' cx='38%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%239e2439'/%3E%3Cstop offset='55%25' stop-color='%23691221'/%3E%3Cstop offset='100%25' stop-color='%233a0710'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='46' fill='url(%23g)' stroke='%23d4af64' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='31' fill='none' stroke='%23f3dfb0' stroke-width='2' opacity='0.85'/%3E%3Cpath d='M50 30 L57 43 L70 50 L57 57 L50 70 L43 57 L30 50 L43 43 Z' fill='none' stroke='%23f3dfb0' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23f3dfb0'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="og-cover.jpg" />
+
+  <!-- =====================================================================
+       CONFIGURACIÓN DE VISTA PREVIA PARA WHATSAPP (OPEN GRAPH)
+       Reemplaza "TU-ENLACE-AQUI" por tu URL real de Netlify o GitHub Pages.
+       Usa siempre URLs absolutas con HTTPS.
+       ===================================================================== -->
+  <meta name="description" content="Has recibido una invitación exclusiva. Ábrela para descubrir más." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:title" content="Una carta para ti" />
+  <meta property="og:description" content="Has recibido una invitación exclusiva. Ábrela para descubrir más." />
+  <meta property="og:url" content="https://TU-ENLACE-AQUI/" />
+  <meta property="og:image" content="https://TU-ENLACE-AQUI/og-cover.jpg" />
+  <meta property="og:image:secure_url" content="https://TU-ENLACE-AQUI/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Un sobre cerrado con sello de cera" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Una carta para ti" />
+  <meta name="twitter:description" content="Has recibido una invitación exclusiva. Ábrela para descubrir más." />
+  <meta name="twitter:image" content="https://TU-ENLACE-AQUI/og-cover.jpg" />
+
+  <style>
+    :root {
+      --bg-black: #050807;
+      --bg-emerald: #0b1c15;
+      --emerald-mid: #122d22;
+      --emerald-soft: #1a3b2d;
+      --gold-light: #f3dfb0;
+      --gold-main: #c9a35b;
+      --gold-deep: #8b6a2c;
+      --wine-main: #6a1322;
+      --wine-deep: #3d0812;
+      --wine-bright: #8e1e31;
+      --paper-top: #121715;
+      --paper-bottom: #0a0e0c;
+      --text-main: #ece4d4;
+      --text-muted: #b0a795;
+      --font-serif: "Didot", "Bodoni MT", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: var(--bg-black);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(ellipse 85% 65% at 50% 38%, rgba(20, 52, 38, 0.58) 0%, rgba(9, 20, 15, 0.72) 48%, rgba(5, 8, 7, 0.98) 100%),
+        linear-gradient(160deg, #040706 0%, #091711 55%, #050807 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.72) 100%);
+    }
+
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 460px;
+      min-height: calc(100dvh - 48px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sound-toggle {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      right: 16px;
+      z-index: 30;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 163, 91, 0.28);
+      background: rgba(8, 16, 12, 0.72);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.25s ease, background-color 0.25s ease;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .sound-toggle.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .sound-toggle:active {
+      transform: scale(0.92);
+    }
+
+    .envelope-scene {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-scene.is-leaving {
+      opacity: 0;
+      transform: translateY(58px) scale(0.92);
+      pointer-events: none;
+    }
+
+    .envelope-scene.is-hidden {
+      display: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(86vw, 352px);
+      aspect-ratio: 1.48 / 1;
+      cursor: pointer;
+      outline: none;
+      user-select: none;
+      -webkit-user-select: none;
+      animation: envelopeFloat 5.2s ease-in-out infinite;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+    }
+
+    .envelope-wrapper:focus-visible {
+      filter: drop-shadow(0 0 18px rgba(201, 163, 91, 0.45));
+    }
+
+    .envelope-wrapper.opening {
+      animation: none;
+      cursor: default;
+    }
+
+    @keyframes envelopeFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(0.35deg); }
+    }
+
+    .envelope-glow {
+      position: absolute;
+      inset: -16%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 163, 91, 0.14) 0%, rgba(18, 45, 34, 0.12) 45%, transparent 72%);
+      filter: blur(18px);
+      pointer-events: none;
+      animation: glowPulse 4.6s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.65; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 5px;
+      background: linear-gradient(155deg, #10241b 0%, #09140f 55%, #060b09 100%);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.78),
+        0 10px 22px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 1px rgba(201, 163, 91, 0.24);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+    }
+
+    .envelope-interior {
+      position: absolute;
+      inset: 3px;
+      border-radius: 3px;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(201, 163, 91, 0.2) 0%, rgba(16, 36, 27, 0.92) 65%, #060a08 100%);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .letter-peek {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 10%;
+      height: 82%;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #171e1b 0%, #0d1210 100%);
+      border: 1px solid rgba(201, 163, 91, 0.35);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+      transform: translateY(0%);
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .letter-peek::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201, 163, 91, 0.18);
+      border-radius: 2px;
+    }
+
+    .letter-peek::after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      width: 44%;
+      height: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(201, 163, 91, 0.55), transparent);
+    }
+
+    .envelope-wrapper.card-rising .letter-peek {
+      transform: translateY(-64%);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      overflow: hidden;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(34deg, #0b1913 49.4%, rgba(201, 163, 91, 0.22) 49.8%, transparent 50.4%),
+        linear-gradient(146deg, #0c1b14 49.4%, rgba(201, 163, 91, 0.22) 49.8%, transparent 50.4%);
+    }
+
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #0d1d16 0%, #08120e 100%);
+      clip-path: polygon(0 100%, 50% 8%, 100% 100%);
+      border-top: 1px solid rgba(201, 163, 91, 0.24);
+      filter: drop-shadow(0 -6px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    .envelope-shimmer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      border-radius: 5px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-shimmer::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -130%;
+      width: 75%;
+      height: 140%;
+      background: linear-gradient(108deg, transparent 20%, rgba(243, 223, 176, 0.085) 50%, transparent 80%);
+      transform: skewX(-18deg);
+      animation: shimmerSweep 6.2s ease-in-out infinite;
+    }
+
+    @keyframes shimmerSweep {
+      0%, 58% { left: -130%; }
+      88%, 100% { left: 165%; }
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      z-index: 6;
+      transform-origin: top center;
+      -webkit-transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 1.05s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      pointer-events: none;
+    }
+
+    .envelope-flap-front {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #13281e 0%, #0c1b14 68%, #09140f 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.62));
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .envelope-flap-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 100% 0, 50% 96%, 50% 93.5%, 97.5% 1.5%, 2.5% 1.5%, 50% 93.5%, 50% 96%);
+      background: linear-gradient(90deg, rgba(201, 163, 91, 0.16), rgba(243, 223, 176, 0.42), rgba(201, 163, 91, 0.16));
+    }
+
+    .envelope-flap-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #1b2820 0%, #0f1b15 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      transform: rotateX(180deg);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .envelope-wrapper.flap-open .envelope-flap {
+      transform: rotateX(178deg);
+      z-index: 1;
+    }
+
+    .wax-seal-container {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      width: 68px;
+      height: 68px;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .seal-ring {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 163, 91, 0.34);
+      opacity: 0;
+      animation: sealInvite 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes sealInvite {
+      0% { transform: scale(0.84); opacity: 0; }
+      30% { opacity: 0.55; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+
+    .envelope-wrapper.opening .seal-ring {
+      animation: none;
+      opacity: 0;
+    }
+
+    .wax-half {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    .wax-half.left {
+      clip-path: polygon(0 0, 52% 0, 47% 32%, 55% 56%, 46% 80%, 51% 100%, 0 100%);
+    }
+
+    .wax-half.right {
+      clip-path: polygon(52% 0, 100% 0, 100% 100%, 51% 100%, 46% 80%, 55% 56%, 47% 32%);
+    }
+
+    .envelope-wrapper.seal-broken .wax-half.left {
+      transform: translate(-18px, 8px) rotate(-14deg) scale(0.92);
+      opacity: 0;
+    }
+
+    .envelope-wrapper.seal-broken .wax-half.right {
+      transform: translate(18px, 10px) rotate(15deg) scale(0.92);
+      opacity: 0;
+    }
+
+    .wax-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.68));
+    }
+
+    .card-shell {
+      position: relative;
+      width: 100%;
+      display: none;
+      opacity: 0;
+      transform: translateY(34px) scale(0.94);
+      transform-origin: center top;
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-shell.is-mounted {
+      display: block;
+    }
+
+    .card-shell.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-card {
+      position: relative;
+      width: 100%;
+      padding: 36px 26px 32px;
+      border-radius: 6px;
+      background:
+        radial-gradient(ellipse 90% 50% at 50% 0%, rgba(20, 48, 35, 0.42) 0%, transparent 65%),
+        linear-gradient(180deg, var(--paper-top) 0%, var(--paper-bottom) 100%);
+      border: 1px solid rgba(201, 163, 91, 0.32);
+      box-shadow:
+        0 30px 75px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+        0 0 40px rgba(201, 163, 91, 0.06);
+      overflow: hidden;
+    }
+
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(201, 163, 91, 0.16);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .card-accent-bar {
+      width: 52px;
+      height: 2px;
+      margin: 0 auto 22px;
+      background: linear-gradient(90deg, transparent, var(--wine-bright), var(--gold-main), var(--wine-bright), transparent);
+      opacity: 0.9;
+    }
+
+    .name-gate {
+      text-align: center;
+      padding: 14px 4px 10px;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .name-gate.is-hidden {
+      display: none;
+    }
+
+    .name-gate.is-fading {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    .gate-ornament {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 18px;
+      color: var(--gold-main);
+      opacity: 0.85;
+    }
+
+    .gate-prompt {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      font-weight: 400;
+      max-width: 320px;
+      margin: 0 auto 28px;
+      letter-spacing: 0.015em;
+    }
+
+    .gate-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .name-input-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .name-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(201, 163, 91, 0.42);
+      padding: 10px 6px;
+      text-align: center;
+      color: var(--gold-light);
+      font-family: var(--font-serif);
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      outline: none;
+      border-radius: 0;
+      transition: border-color 0.3s ease;
+    }
+
+    .name-input::placeholder {
+      color: rgba(176, 167, 149, 0.45);
+      font-style: italic;
+    }
+
+    .name-input:focus {
+      border-bottom-color: var(--gold-light);
+    }
+
+    .name-error {
+      min-height: 18px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #d77a89;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-gold-subtle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 163, 91, 0.55);
+      background: linear-gradient(135deg, rgba(106, 19, 34, 0.55) 0%, rgba(18, 45, 34, 0.85) 100%);
+      color: var(--gold-light);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-gold-subtle:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 10px 28px rgba(201, 163, 91, 0.16);
+    }
+
+    .btn-gold-subtle:active {
+      transform: scale(0.96);
+    }
+
+    .invitation-content {
+      display: none;
+      text-align: center;
+    }
+
+    .invitation-content.is-visible {
+      display: block;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .invitation-content.animate-in .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .invitation-content.animate-in .reveal-item:nth-child(1) { transition-delay: 0.08s; }
+    .invitation-content.animate-in .reveal-item:nth-child(2) { transition-delay: 0.2s; }
+    .invitation-content.animate-in .reveal-item:nth-child(3) { transition-delay: 0.34s; }
+    .invitation-content.animate-in .reveal-item:nth-child(4) { transition-delay: 0.48s; }
+    .invitation-content.animate-in .reveal-item:nth-child(5) { transition-delay: 0.62s; }
+    .invitation-content.animate-in .reveal-item:nth-child(6) { transition-delay: 0.76s; }
+    .invitation-content.animate-in .reveal-item:nth-child(7) { transition-delay: 0.9s; }
+
+    .event-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 6.8vw, 2.25rem);
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, #fbf0d3 0%, #d4af64 58%, #9b7733 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 24px rgba(201, 163, 91, 0.18);
+    }
+
+    .guest-greeting {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      line-height: 1.5;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .guest-name-highlight {
+      color: #fff6e2;
+      font-weight: 600;
+    }
+
+    .edit-name-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      background: none;
+      border: none;
+      color: rgba(176, 167, 149, 0.62);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 4px 8px;
+      transition: color 0.2s ease;
+    }
+
+    .edit-name-btn:hover,
+    .edit-name-btn:active {
+      color: var(--gold-light);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px auto;
+      width: 72%;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 163, 91, 0.38), transparent);
+    }
+
+    .divider-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--wine-bright);
+      border: 1px solid var(--gold-main);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .letter-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 0.95rem;
+      line-height: 1.72;
+      color: var(--text-main);
+      margin-bottom: 22px;
+      padding: 0 2px;
+    }
+
+    .letter-body .mission-line {
+      color: var(--gold-light);
+    }
+
+    .letter-body .secret-line {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .date-block {
+      margin: 22px 0 20px;
+      padding: 16px 14px;
+      border-top: 1px solid rgba(201, 163, 91, 0.22);
+      border-bottom: 1px solid rgba(201, 163, 91, 0.22);
+      background: linear-gradient(90deg, transparent, rgba(18, 45, 34, 0.35), transparent);
+    }
+
+    .date-text {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .mystery-note {
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .countdown-wrap {
+      margin: 22px 0 26px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .countdown-cell {
+      padding: 12px 4px 10px;
+      border-radius: 4px;
+      background: rgba(8, 18, 13, 0.78);
+      border: 1px solid rgba(201, 163, 91, 0.22);
+      box-shadow: inset 0 1px 0 rgba(243, 223, 176, 0.06);
+    }
+
+    .countdown-value {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 5.2vw, 1.6rem);
+      font-weight: 400;
+      color: var(--gold-light);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-label {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .countdown-live-msg {
+      display: none;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      padding: 12px;
+      border: 1px solid rgba(201, 163, 91, 0.3);
+      border-radius: 4px;
+      background: rgba(106, 19, 34, 0.28);
+    }
+
+    .cta-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-private-group {
+      position: relative;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(201, 163, 91, 0.65);
+      background: linear-gradient(135deg, #102a1f 0%, #1c0b10 52%, #11261c 100%);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(243, 223, 176, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-private-group:hover {
+      border-color: var(--gold-light);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.65),
+        0 0 22px rgba(201, 163, 91, 0.16);
+    }
+
+    .btn-private-group:active {
+      transform: scale(0.97);
+    }
+
+    .lock-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--gold-main);
+    }
+
+    .group-notice {
+      min-height: 18px;
+      font-size: 0.78rem;
+      color: var(--gold-main);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .group-notice.visible {
+      opacity: 1;
+    }
+
+    .replay-btn {
+      margin-top: 8px;
+      background: none;
+      border: none;
+      color: rgba(176, 167, 149, 0.65);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .replay-btn:hover,
+    .replay-btn:active {
+      color: var(--gold-light);
+      background-color: rgba(201, 163, 91, 0.08);
+    }
+
+    @media (max-width: 360px) {
+      .letter-card { padding: 28px 18px 24px; }
+      .countdown-grid { gap: 6px; }
+      .btn-private-group {
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        padding: 14px 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .envelope-wrapper,
+      .envelope-glow,
+      .envelope-shimmer::before,
+      .seal-ring {
+        animation: none !important;
+      }
+      .envelope-scene,
+      .envelope-flap,
+      .letter-peek,
+      .wax-half,
+      .card-shell,
+      .reveal-item {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <button id="soundToggle" class="sound-toggle" type="button" aria-label="Silenciar o activar sonido" aria-pressed="false">
+    <svg id="iconSoundOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg id="iconSoundOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <main class="stage">
+    <section id="envelopeScene" class="envelope-scene" aria-label="Sobre cerrado">
+      <div id="envelopeTrigger" class="envelope-wrapper" role="button" tabindex="0" aria-label="Abrir sobre">
+        <div class="envelope-glow" aria-hidden="true"></div>
+
+        <div class="envelope">
+          <div class="envelope-interior"></div>
+          <div class="letter-peek"></div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-shimmer"></div>
+
+          <div class="envelope-flap">
+            <div class="envelope-flap-front"></div>
+            <div class="envelope-flap-back"></div>
+          </div>
+
+          <div class="wax-seal-container" aria-hidden="true">
+            <div class="seal-ring"></div>
+
+            <div class="wax-half left">
+              <svg class="wax-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="waxGradL" cx="38%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#9e2439" />
+                    <stop offset="52%" stop-color="#691221" />
+                    <stop offset="100%" stop-color="#3a0710" />
+                  </radialGradient>
+                  <linearGradient id="goldRimL" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f6e3b7" />
+                    <stop offset="50%" stop-color="#c69d52" />
+                    <stop offset="100%" stop-color="#7c5b22" />
+                  </linearGradient>
+                </defs>
+                <path d="M50 5 C65 4, 82 11, 90 25 C97 38, 96 58, 88 73 C80 87, 64 95, 48 95 C32 95, 16 86, 9 72 C3 58, 4 38, 12 24 C20 11, 35 6, 50 5 Z" fill="url(#waxGradL)" stroke="url(#goldRimL)" stroke-width="1.6" />
+                <circle cx="50" cy="50" r="31" fill="none" stroke="url(#goldRimL)" stroke-width="1.8" opacity="0.88" />
+                <circle cx="50" cy="50" r="25" fill="none" stroke="#f3dfb0" stroke-width="0.7" opacity="0.45" />
+                <path d="M50 30 L57 43 L70 50 L57 57 L50 70 L43 57 L30 50 L43 43 Z" fill="none" stroke="url(#goldRimL)" stroke-width="1.7" />
+                <circle cx="50" cy="50" r="4.5" fill="url(#goldRimL)" />
+              </svg>
+            </div>
+
+            <div class="wax-half right">
+              <svg class="wax-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="waxGradR" cx="38%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#9e2439" />
+                    <stop offset="52%" stop-color="#691221" />
+                    <stop offset="100%" stop-color="#3a0710" />
+                  </radialGradient>
+                  <linearGradient id="goldRimR" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f6e3b7" />
+                    <stop offset="50%" stop-color="#c69d52" />
+                    <stop offset="100%" stop-color="#7c5b22" />
+                  </linearGradient>
+                </defs>
+                <path d="M50 5 C65 4, 82 11, 90 25 C97 38, 96 58, 88 73 C80 87, 64 95, 48 95 C32 95, 16 86, 9 72 C3 58, 4 38, 12 24 C20 11, 35 6, 50 5 Z" fill="url(#waxGradR)" stroke="url(#goldRimR)" stroke-width="1.6" />
+                <circle cx="50" cy="50" r="31" fill="none" stroke="url(#goldRimR)" stroke-width="1.8" opacity="0.88" />
+                <circle cx="50" cy="50" r="25" fill="none" stroke="#f3dfb0" stroke-width="0.7" opacity="0.45" />
+                <path d="M50 30 L57 43 L70 50 L57 57 L50 70 L43 57 L30 50 L43 43 Z" fill="none" stroke="url(#goldRimR)" stroke-width="1.7" />
+                <circle cx="50" cy="50" r="4.5" fill="url(#goldRimR)" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardShell" class="card-shell" aria-live="polite">
+      <article class="letter-card">
+        <div class="card-accent-bar" aria-hidden="true"></div>
+
+        <div id="nameGate" class="name-gate">
+          <svg class="gate-ornament" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20 4L24.5 15.5L36 20L24.5 24.5L20 36L15.5 24.5L4 20L15.5 15.5L20 4Z" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="20" cy="20" r="2.5" fill="currentColor" />
+          </svg>
+
+          <p class="gate-prompt">
+            Antes de continuar, necesitamos saber quién ha recibido esta invitación
+          </p>
+
+          <form id="nameForm" class="gate-form" autocomplete="off" novalidate>
+            <div class="name-input-wrap">
+              <input
+                id="guestNameInput"
+                class="name-input"
+                type="text"
+                maxlength="32"
+                placeholder="Tu nombre o apodo"
+                aria-label="Tu nombre o apodo"
+                enterkeyhint="done"
+              />
+              <div id="nameError" class="name-error" role="alert"></div>
+            </div>
+
+            <button type="submit" class="btn-gold-subtle">
+              <span>Continuar</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <div id="invitationContent" class="invitation-content">
+          <h1 class="event-title reveal-item">LLUVIA DE ALCOHOL</h1>
+
+          <div class="guest-greeting reveal-item">
+            <p><span id="guestNameDisplay" class="guest-name-highlight"></span>, estás oficialmente invitado.</p>
+            <button id="editNameBtn" class="edit-name-btn" type="button">Corregir nombre</button>
+          </div>
+
+          <div class="divider reveal-item" aria-hidden="true">
+            <span class="divider-diamond"></span>
+          </div>
+
+          <div class="letter-body reveal-item">
+            <p>El próximo 19 de diciembre nos reuniremos para compartir una noche diferente, llena de música, buenos momentos y sorpresas.</p>
+            <p class="mission-line">Solo tienes una misión: traer tu botella favorita y las ganas de pasarla bien.</p>
+            <p class="secret-line">El resto permanecerá en secreto.</p>
+          </div>
+
+          <div class="date-block reveal-item">
+            <p class="date-text">Sábado 19 de diciembre de 2026</p>
+            <p class="mystery-note">Lo que sucederá esa noche lo descubrirás cuando llegue el momento.</p>
+          </div>
+
+          <div class="countdown-wrap reveal-item" aria-label="Cuenta regresiva">
+            <div id="countdownGrid" class="countdown-grid">
+              <div class="countdown-cell">
+                <span id="cdDays" class="countdown-value">00</span>
+                <span class="countdown-label">Días</span>
+              </div>
+              <div class="countdown-cell">
+                <span id="cdHours" class="countdown-value">00</span>
+                <span class="countdown-label">Horas</span>
+              </div>
+              <div class="countdown-cell">
+                <span id="cdMinutes" class="countdown-value">00</span>
+                <span class="countdown-label">Min</span>
+              </div>
+              <div class="countdown-cell">
+                <span id="cdSeconds" class="countdown-value">00</span>
+                <span class="countdown-label">Seg</span>
+              </div>
+            </div>
+            <div id="countdownLiveMsg" class="countdown-live-msg">
+              El momento ha llegado.
+            </div>
+          </div>
+
+          <div class="cta-section reveal-item">
+            <a id="privateGroupBtn" class="btn-private-group" href="#" rel="noopener noreferrer">
+              <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Acceder al grupo privado</span>
+            </a>
+            <p id="groupNotice" class="group-notice" role="status"></p>
+
+            <button id="replayBtn" class="replay-btn" type="button">
+              Volver a ver la carta
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const CONFIG = {
+        // Pega aquí el enlace real de tu grupo de WhatsApp cuando esté listo:
+        WHATSAPP_GROUP_URL: "",
+        EVENT_DATE: "2026-12-19",
+        EVENT_TIME: "00:00:00",
+        TIMEZONE_OFFSET: "-05:00",
+        STORAGE_KEY: "invitacion_nombre_invitado_v1"
+      };
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const envelopeScene = document.getElementById("envelopeScene");
+      const envelopeTrigger = document.getElementById("envelopeTrigger");
+      const cardShell = document.getElementById("cardShell");
+      const nameGate = document.getElementById("nameGate");
+      const nameForm = document.getElementById("nameForm");
+      const guestNameInput = document.getElementById("guestNameInput");
+      const nameError = document.getElementById("nameError");
+      const invitationContent = document.getElementById("invitationContent");
+      const guestNameDisplay = document.getElementById("guestNameDisplay");
+      const editNameBtn = document.getElementById("editNameBtn");
+      const privateGroupBtn = document.getElementById("privateGroupBtn");
+      const groupNotice = document.getElementById("groupNotice");
+      const replayBtn = document.getElementById("replayBtn");
+      const soundToggle = document.getElementById("soundToggle");
+      const iconSoundOn = document.getElementById("iconSoundOn");
+      const iconSoundOff = document.getElementById("iconSoundOff");
+
+      const cdDays = document.getElementById("cdDays");
+      const cdHours = document.getElementById("cdHours");
+      const cdMinutes = document.getElementById("cdMinutes");
+      const cdSeconds = document.getElementById("cdSeconds");
+      const countdownGrid = document.getElementById("countdownGrid");
+      const countdownLiveMsg = document.getElementById("countdownLiveMsg");
+
+      let isOpening = false;
+      let countdownTimer = null;
+      let audioMuted = false;
+      let audioCtx = null;
+
+      function initAudio() {
+        if (audioMuted) return null;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return null;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playWaxBreakSound() {
+        const ctx = initAudio();
+        if (!ctx || audioMuted) return;
+        const now = ctx.currentTime;
+        const bufferSize = Math.floor(ctx.sampleRate * 0.08);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.22));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1150, now);
+        filter.Q.setValueAtTime(1.8, now);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+      }
+
+      function playRevealChord() {
+        const ctx = initAudio();
+        if (!ctx || audioMuted) return;
+        const now = ctx.currentTime;
+        const freqs = [220, 277.18, 329.63, 440];
+        freqs.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.06);
+          gain.gain.linearRampToValueAtTime(0.028, now + idx * 0.06 + 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 1.5);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + idx * 0.06 + 1.6);
+        });
+      }
+
+      soundToggle.addEventListener("click", function () {
+        audioMuted = !audioMuted;
+        soundToggle.setAttribute("aria-pressed", String(audioMuted));
+        iconSoundOn.style.display = audioMuted ? "none" : "block";
+        iconSoundOff.style.display = audioMuted ? "block" : "none";
+      });
+
+      function getSavedName() {
+        try {
+          return (localStorage.getItem(CONFIG.STORAGE_KEY) || "").trim();
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function saveName(name) {
+        try {
+          localStorage.setItem(CONFIG.STORAGE_KEY, name);
+        } catch (e) {}
+      }
+
+      const canvas = document.getElementById("ambientCanvas");
+      const ctx = canvas.getContext("2d", { alpha: true });
+      let width = 0, height = 0, dpr = 1;
+      let particles = [], drops = [], confetti = [];
+
+      function setupCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const isLowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || width < 420;
+        const particleCount = prefersReducedMotion ? 10 : (isLowPower ? 22 : 36);
+        const dropCount = prefersReducedMotion ? 0 : (isLowPower ? 10 : 18);
+
+        particles = Array.from({ length: particleCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.6 + 0.5,
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: -(Math.random() * 0.22 + 0.06),
+          alpha: Math.random() * 0.45 + 0.12,
+          phase: Math.random() * Math.PI * 2
+        }));
+
+        drops = Array.from({ length: dropCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          len: Math.random() * 24 + 14,
+          vy: Math.random() * 0.85 + 0.45,
+          alpha: Math.random() * 0.12 + 0.04
+        }));
+      }
+
+      function spawnGoldConfetti() {
+        if (prefersReducedMotion) return;
+        const count = width < 420 ? 34 : 52;
+        const palette = ["#f3dfb0", "#d4af64", "#c9a35b", "#8e1e31", "#a37d36"];
+        for (let i = 0; i < count; i++) {
+          confetti.push({
+            x: width * (0.18 + Math.random() * 0.64),
+            y: -12 - Math.random() * 90,
+            w: Math.random() * 5 + 3,
+            h: Math.random() * 3 + 2,
+            vx: (Math.random() - 0.5) * 1.15,
+            vy: Math.random() * 1.45 + 0.9,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.08,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: 0.88
+          });
+        }
+      }
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < drops.length; i++) {
+          const d = drops[i];
+          d.y += d.vy;
+          if (d.y - d.len > height) {
+            d.y = -d.len;
+            d.x = Math.random() * width;
+          }
+          const grad = ctx.createLinearGradient(d.x, d.y - d.len, d.x, d.y);
+          grad.addColorStop(0, "rgba(201, 163, 91, 0)");
+          grad.addColorStop(1, "rgba(212, 175, 100, " + d.alpha + ")");
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y - d.len);
+          ctx.lineTo(d.x, d.y);
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (!prefersReducedMotion) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.phase += 0.015;
+            if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+          }
+          const twinkle = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
+          ctx.fillStyle = "rgba(235, 206, 146, " + twinkle.toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const c = confetti[i];
+          c.x += c.vx + Math.sin(c.rot) * 0.25;
+          c.y += c.vy;
+          c.rot += c.vrot;
+          if (c.y > height * 0.72) c.alpha -= 0.015;
+          if (c.alpha <= 0 || c.y > height + 20) {
+            confetti.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.globalAlpha = Math.max(0, c.alpha);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        }
+
+        if (!prefersReducedMotion) requestAnimationFrame(drawFrame);
+      }
+
+      setupCanvas();
+      drawFrame();
+
+      let resizeTimeout;
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(function () {
+          setupCanvas();
+          if (prefersReducedMotion) drawFrame();
+        }, 180);
+      });
+
+      function getTargetTimestamp() {
+        return new Date(CONFIG.EVENT_DATE + "T" + CONFIG.EVENT_TIME + CONFIG.TIMEZONE_OFFSET).getTime();
+      }
+
+      function pad2(num) {
+        return String(num).padStart(2, "0");
+      }
+
+      function updateCountdown() {
+        const diff = getTargetTimestamp() - Date.now();
+        if (diff <= 0) {
+          countdownGrid.style.display = "none";
+          countdownLiveMsg.style.display = "block";
+          if (countdownTimer) clearInterval(countdownTimer);
+          return;
+        }
+        const totalSeconds = Math.floor(diff / 1000);
+        cdDays.textContent = pad2(Math.floor(totalSeconds / 86400));
+        cdHours.textContent = pad2(Math.floor((totalSeconds % 86400) / 3600));
+        cdMinutes.textContent = pad2(Math.floor((totalSeconds % 3600) / 60));
+        cdSeconds.textContent = pad2(totalSeconds % 60);
+      }
+
+      function startCountdown() {
+        updateCountdown();
+        if (countdownTimer) clearInterval(countdownTimer);
+        countdownTimer = setInterval(updateCountdown, 1000);
+      }
+
+      function openEnvelope() {
+        if (isOpening) return;
+        isOpening = true;
+        envelopeTrigger.classList.add("opening");
+        playWaxBreakSound();
+
+        const t1 = prefersReducedMotion ? 10 : 120;
+        const t2 = prefersReducedMotion ? 20 : 520;
+        const t3 = prefersReducedMotion ? 30 : 1180;
+        const t4 = prefersReducedMotion ? 40 : 1920;
+
+        setTimeout(() => envelopeTrigger.classList.add("seal-broken"), t1);
+        setTimeout(() => envelopeTrigger.classList.add("flap-open"), t2);
+        setTimeout(() => envelopeTrigger.classList.add("card-rising"), t3);
+
+        setTimeout(() => {
+          envelopeScene.classList.add("is-leaving");
+          soundToggle.classList.add("visible");
+          setTimeout(() => {
+            envelopeScene.classList.add("is-hidden");
+            mountCardStage();
+          }, prefersReducedMotion ? 10 : 650);
+        }, t4);
+      }
+
+      function mountCardStage() {
+        const savedName = getSavedName();
+        cardShell.classList.add("is-mounted");
+        if (savedName) {
+          nameGate.classList.add("is-hidden");
+          showPersonalizedInvitation(savedName, true);
+        } else {
+          invitationContent.classList.remove("is-visible", "animate-in");
+          nameGate.classList.remove("is-hidden", "is-fading");
+        }
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            cardShell.classList.add("is-visible");
+            if (!savedName) setTimeout(() => guestNameInput.focus(), 550);
+          });
+        });
+      }
+
+      function showPersonalizedInvitation(guestName, withCelebration) {
+        guestNameDisplay.textContent = guestName;
+        invitationContent.classList.add("is-visible");
+        startCountdown();
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            invitationContent.classList.add("animate-in");
+            if (withCelebration) {
+              playRevealChord();
+              spawnGoldConfetti();
+            }
+          });
+        });
+      }
+
+      envelopeTrigger.addEventListener("click", openEnvelope);
+      envelopeTrigger.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      nameForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const rawName = guestNameInput.value.trim().replace(/\s+/g, " ");
+        if (rawName.length < 2) {
+          nameError.textContent = "Escribe tu nombre o apodo para continuar.";
+          guestNameInput.focus();
+          return;
+        }
+        nameError.textContent = "";
+        saveName(rawName);
+        nameGate.classList.add("is-fading");
+        setTimeout(() => {
+          nameGate.classList.add("is-hidden");
+          nameGate.classList.remove("is-fading");
+          showPersonalizedInvitation(rawName, true);
+        }, prefersReducedMotion ? 10 : 420);
+      });
+
+      guestNameInput.addEventListener("input", function () {
+        if (nameError.textContent) nameError.textContent = "";
+      });
+
+      editNameBtn.addEventListener("click", function () {
+        const currentName = getSavedName();
+        invitationContent.classList.remove("animate-in", "is-visible");
+        nameGate.classList.remove("is-hidden", "is-fading");
+        guestNameInput.value = currentName;
+        guestNameInput.focus();
+      });
+
+      function configurePrivateGroupButton() {
+        const url = (CONFIG.WHATSAPP_GROUP_URL || "").trim();
+        if (url && /^https:\/\//i.test(url)) {
+          privateGroupBtn.setAttribute("href", url);
+          privateGroupBtn.setAttribute("target", "_blank");
+        } else {
+          privateGroupBtn.setAttribute("href", "#");
+          privateGroupBtn.removeAttribute("target");
+        }
+      }
+
+      configurePrivateGroupButton();
+
+      privateGroupBtn.addEventListener("click", function (e) {
+        const url = (CONFIG.WHATSAPP_GROUP_URL || "").trim();
+        if (!url || !/^https:\/\//i.test(url)) {
+          e.preventDefault();
+          groupNotice.textContent = "El enlace del grupo privado se habilitará pronto.";
+          groupNotice.classList.add("visible");
+          setTimeout(() => groupNotice.classList.remove("visible"), 4000);
+        }
+      });
+
+      replayBtn.addEventListener("click", function () {
+        cardShell.classList.remove("is-visible");
+        soundToggle.classList.remove("visible");
+        setTimeout(() => {
+          cardShell.classList.remove("is-mounted");
+          invitationContent.classList.remove("animate-in", "is-visible");
+          envelopeTrigger.classList.remove("opening", "seal-broken", "flap-open", "card-rising");
+          envelopeScene.classList.remove("is-hidden", "is-leaving");
+          isOpening = false;
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+        }, prefersReducedMotion ? 10 : 520);
+      });
+    })();
+  </script>
+</body>
+</html>
